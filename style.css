@@ -1,0 +1,289 @@
+/* Paleta da marca: Carvão / Creme / Bege / Vinho */
+:root {
+  --carvao: #1c1b1a;
+  --creme: #f3ead9;
+  --bege: #d8c7a8;
+  --vinho: #6e1f2f;
+}
+
+* { box-sizing: border-box; margin: 0; }
+
+html, body { height: 100%; }
+
+body {
+  background: var(--carvao);
+  color: var(--creme);
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  padding: 16px;
+  overflow: hidden; /* sem rolagem: tudo cabe na tela */
+}
+
+/* duas colunas lado a lado: câmera (cresce) + painel (largura fixa) */
+main {
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 400px;
+  gap: 16px;
+}
+
+.coluna-camera {
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  align-items: center;
+}
+
+header { text-align: center; }
+h1 { font-size: clamp(1.4rem, 3vw, 2rem); letter-spacing: -0.02em; }
+header p { color: var(--bege); margin-top: 4px; font-size: 0.85rem; }
+
+/* o palco ocupa todo o espaço que sobra na coluna */
+.palco {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  background: #000;
+  border: 2px solid var(--bege);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+/* vídeo e canvas ocupam o mesmo lugar, um por cima do outro.
+   scaleX(-1) espelha a imagem, como um espelho de verdade */
+.palco video,
+.palco canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain; /* mostra a câmera inteira, sem cortar */
+  transform: scaleX(-1);
+}
+
+.status {
+  position: absolute;
+  left: 12px;
+  bottom: 12px;
+  background: rgba(28, 27, 26, 0.85);
+  border: 1px solid var(--bege);
+  border-radius: 999px;
+  padding: 6px 14px;
+  font-size: 0.9rem;
+}
+
+.contagem {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 16px;
+  font-size: clamp(1.6rem, 4vw, 3rem);
+  font-weight: 700;
+  text-shadow: 0 2px 12px #000;
+  pointer-events: none;
+}
+.contagem[hidden] { display: none; }
+
+/* letra reconhecida, no canto superior direito do palco */
+.leitura {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  min-width: 96px;
+  background: rgba(28, 27, 26, 0.85);
+  border: 2px solid var(--bege);
+  border-radius: 16px;
+  padding: 8px 16px;
+  text-align: center;
+  display: grid;
+}
+.leitura[hidden] { display: none; }
+.leitura strong { font-size: 3rem; line-height: 1; }
+.leitura span { font-size: 0.8rem; color: var(--bege); }
+.leitura.incerta strong { color: var(--bege); opacity: 0.6; }
+
+/* barra de progresso do "segurar para confirmar" */
+.barra { height: 6px; background: #3a3836; border-radius: 999px; margin-top: 6px; overflow: hidden; }
+.barra i { display: block; height: 100%; width: 0; background: var(--bege); }
+.leitura.confirmou { border-color: #9fd49f; }
+.leitura.confirmou .barra i { background: #9fd49f; }
+
+/* ---- Frase ---- */
+.frase {
+  width: 100%;
+  display: flex;
+  gap: 10px;
+  align-items: center;
+  background: #262524;
+  border: 1px solid #3a3836;
+  border-radius: 16px;
+  padding: 8px 12px;
+}
+.frase-texto {
+  flex: 1;
+  min-width: 0;
+  font-size: 1.6rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  white-space: pre;
+  overflow: hidden;
+}
+.frase-texto:empty::before {
+  content: "Sua frase aparece aqui…";
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: var(--bege);
+  opacity: 0.6;
+}
+.frase-botoes { display: flex; gap: 6px; }
+
+button {
+  background: var(--vinho);
+  color: var(--creme);
+  border: 0;
+  border-radius: 999px;
+  padding: 10px 24px;
+  font-size: 0.95rem;
+  cursor: pointer;
+}
+button:hover { filter: brightness(1.2); }
+button:disabled { opacity: 0.5; cursor: not-allowed; }
+button[hidden] { display: none; }
+
+/* ---- Desafio ---- */
+.linha-botoes { display: flex; gap: 8px; }
+body.jogando .frase,
+body.jogando .status { display: none; }
+
+.jogo-hud {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  display: grid;
+  gap: 2px;
+  background: rgba(28, 27, 26, 0.85);
+  border: 1px solid var(--bege);
+  border-radius: 14px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+  color: var(--bege);
+}
+.jogo-hud b { color: var(--creme); font-size: 1rem; }
+.jogo-hud .tempo.urgente b { color: #ff8a8a; }
+.jogo-hud[hidden], .jogo-palavra[hidden], .jogo-msg[hidden], .jogo-fim[hidden] { display: none; }
+
+.jogo-palavra {
+  position: absolute;
+  left: 50%;
+  bottom: 14px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  max-width: 96%;
+}
+.jogo-palavra span {
+  width: clamp(34px, 5vw, 56px);
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 700;
+  background: rgba(28, 27, 26, 0.85);
+  border: 2px solid var(--bege);
+  border-radius: 12px;
+  color: var(--bege);
+}
+.jogo-palavra span.atual { background: var(--vinho); color: var(--creme); border-color: var(--creme); transform: translateY(-6px); }
+.jogo-palavra span.feita { border-color: #9fd49f; color: #9fd49f; }
+
+.jogo-msg {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(28, 27, 26, 0.92);
+  border: 1px solid var(--bege);
+  border-radius: 14px;
+  padding: 14px 20px;
+  text-align: center;
+  max-width: 80%;
+}
+
+.jogo-fim {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 12px;
+  text-align: center;
+  background: rgba(28, 27, 26, 0.92);
+  padding: 20px;
+  line-height: 1.6;
+}
+.jogo-fim h2 { font-size: 1.8rem; }
+.jogo-fim p b { font-size: 2.4rem; }
+.jogo-fim .acoes { justify-content: center; }
+
+/* piscadas de acerto / erro na borda do palco */
+.palco.flash-ok { animation: flashOk 0.5s; }
+.palco.flash-erro { animation: flashErro 0.5s; }
+@keyframes flashOk { 0%, 100% { border-color: var(--bege); } 30% { border-color: #9fd49f; box-shadow: 0 0 24px #9fd49f; } }
+@keyframes flashErro { 0%, 100% { border-color: var(--bege); } 30% { border-color: #ff6b6b; box-shadow: 0 0 24px #ff6b6b; } }
+
+/* ---- Modo treino (coluna da direita) ---- */
+.treino {
+  min-height: 0;
+  overflow-y: auto; /* só se a janela for muito baixa */
+  background: #262524;
+  border: 1px solid #3a3836;
+  border-radius: 16px;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  align-content: start;
+}
+.treino h2 { font-size: 1.1rem; }
+.dica { color: var(--bege); font-size: 0.8rem; line-height: 1.45; }
+.resumo { color: var(--bege); font-size: 0.8rem; margin-top: auto; }
+
+.letras { display: grid; grid-template-columns: repeat(6, 1fr); gap: 6px; }
+.letra {
+  background: var(--carvao);
+  border: 1px solid var(--bege);
+  color: var(--creme);
+  border-radius: 10px;
+  padding: 5px 0;
+  display: grid;
+  gap: 0;
+  justify-items: center;
+}
+.letra span { font-size: 1.05rem; font-weight: 700; }
+.letra small { font-size: 0.65rem; color: var(--bege); }
+.letra.ativa { background: var(--vinho); border-color: var(--creme); }
+.letra.completa small { color: #9fd49f; }
+.letra:disabled { opacity: 0.35; cursor: not-allowed; }
+
+.extra, .acoes { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.extra input { flex: 1; min-width: 0; }
+input[type="text"] {
+  background: var(--carvao);
+  color: var(--creme);
+  border: 1px solid var(--bege);
+  border-radius: 999px;
+  padding: 8px 14px;
+  font-size: 0.85rem;
+}
+button.sec { background: transparent; border: 1px solid var(--bege); padding: 8px 16px; font-size: 0.85rem; }
+
+/* celular / janela estreita: empilha e libera a rolagem */
+@media (max-width: 820px) {
+  body { overflow: auto; }
+  main { height: auto; grid-template-columns: 1fr; }
+  .palco { flex: none; aspect-ratio: 4 / 3; }
+}

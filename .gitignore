@@ -1,0 +1,6 @@
+.DS_Store
+Thumbs.db
+node_modules/
+.env
+# seus exemplos gravados (dados pessoais da sua mão): não suba para o GitHub
+libras-dataset*.json

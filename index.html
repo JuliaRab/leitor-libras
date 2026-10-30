@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Leitor de Libras</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <!-- Coluna da esquerda: câmera -->
+    <section class="coluna-camera">
+      <header>
+        <h1>Leitor de Libras</h1>
+        <p>Tudo roda no seu navegador, o vídeo não sai do seu computador.</p>
+      </header>
+
+      <div class="palco">
+        <!-- O vídeo da webcam fica embaixo; o canvas desenha os pontos por cima -->
+        <video id="video" autoplay playsinline muted></video>
+        <canvas id="canvas"></canvas>
+        <div id="status" class="status">Clique em “Ligar câmera”</div>
+        <div id="contagem" class="contagem" hidden></div>
+      <!-- Desafio -->
+      <div id="jogoHud" class="jogo-hud" hidden>
+        <span>Pontos <b id="jPontos">0</b></span>
+        <span>Sequência <b id="jSeq">0</b></span>
+        <span class="tempo">Tempo <b id="jTempo">0</b>s</span>
+        <span>Palavra <b id="jRodada"></b></span>
+      </div>
+      <div id="jogoPalavra" class="jogo-palavra" hidden></div>
+      <div id="jogoMsg" class="jogo-msg" hidden></div>
+      <div id="jogoFim" class="jogo-fim" hidden>
+        <h2 id="jogoFimTitulo"></h2>
+        <p id="jogoFimResumo"></p>
+        <div class="acoes">
+          <button id="jogarDeNovo" type="button">Jogar de novo</button>
+          <button id="jogoSair" type="button" class="sec">Sair</button>
+        </div>
+      </div>
+
+      <div id="leitura" class="leitura" hidden>
+        <strong id="leituraLetra"></strong>
+        <span id="leituraConf"></span>
+        <div class="barra"><i id="leituraBarra"></i></div>
+      </div>
+      </div>
+
+      <!-- Frase montada com os sinais -->
+      <div class="frase">
+        <div id="fraseTexto" class="frase-texto" aria-live="polite"></div>
+        <div class="frase-botoes">
+          <button id="fEspaco" type="button" class="sec">Espaço</button>
+          <button id="fApagar" type="button" class="sec">Apagar</button>
+          <button id="fLimpar" type="button" class="sec">Limpar</button>
+          <button id="fFalar" type="button" class="sec">Falar</button>
+        </div>
+      </div>
+
+      <div class="linha-botoes">
+        <button id="botao" type="button">Ligar câmera</button>
+        <button id="botaoDesafio" type="button" class="sec" disabled>Desafio</button>
+      </div>
+    </section>
+
+    <!-- Coluna da direita: painel de treino -->
+    <section class="treino" id="treino">
+      <h2>Modo treino</h2>
+      <p class="dica">
+        Escolha a letra, clique em <b>Gravar</b> e faça o sinal em 3 segundos.
+        Mexa a mão de leve enquanto grava 40 exemplos. Repita umas 3 vezes por letra.
+      </p>
+
+      <div class="letras" id="letras"></div>
+
+      <div class="extra">
+        <input id="rotuloNovo" type="text" maxlength="12" placeholder="Sinal novo (ex: ESPAÇO)">
+        <button id="addRotulo" type="button" class="sec">Adicionar</button>
+      </div>
+
+      <div class="acoes">
+        <button id="gravar" type="button" disabled>Gravar</button>
+        <button id="limparLetra" type="button" class="sec" disabled>Apagar letra</button>
+        <button id="exportar" type="button" class="sec">Exportar</button>
+        <button id="importar" type="button" class="sec">Importar</button>
+        <input id="arquivo" type="file" accept=".json,application/json" hidden>
+      </div>
+      <p id="resumo" class="resumo"></p>
+    </section>
+  </main>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
