@@ -122,7 +122,7 @@ JavaScript (ES modules), HTML, CSS, [MediaPipe Tasks Vision](https://ai.google.d
 
 ## Créditos
 
-Ideia inspirada no projeto de detecção de mãos de [Portifolio-Pamella](https://github.com/Portifolio-Pamella/Projeto_deteccao_maos-). Desenvolvido por Julia Rabello com ajuda do Claude (Anthropic).
+Ideia inspirada no projeto de detecção de mãos de [Portifolio-Pamella](https://github.com/Portifolio-Pamella/Projeto_deteccao_maos-). Desenvolvido por Julia Rabello.
 
 ## Licença
 
